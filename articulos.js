@@ -8,6 +8,20 @@
    ========================================================== */
 const listaDeArticulos = [
   {
+    titulo: "Tengo muchos proyectos y poco enfoque: así empiezo a ordenarlos",
+    categoria: "Enfoque",
+    fecha: "2026-12-14",
+    resumen: "Querer hacerlo todo a la vez es la forma más rápida de no terminar nada. Esto es lo que estoy cambiando.",
+    contenido: [
+      "Hoy tengo una lista larga de cosas que quiero construir: proyectos de programación, un canal de video, ideas para cursos y libros, y metas personales que quiero sostener en el tiempo. Todas me entusiasman, y ese es justamente el problema. Cuando todo parece importante, termino saltando de una cosa a otra, y al final de la semana siento que trabajé mucho, pero avancé poco.",
+      "Me costó aceptar algo incómodo: tener muchas ideas no es lo mismo que tener un plan. Las ideas son gratis; el tiempo, la energía y la atención no lo son. Cada proyecto nuevo que empiezo sin terminar el anterior le quita recursos a los demás, y también me quita la satisfacción de cerrar algo bien hecho.",
+      "Lo que estoy probando es sencillo y nada espectacular. Primero, escribir todo lo que tengo en la cabeza en un solo lugar, para que deje de pesar. Segundo, separar esa lista en dos: lo que hago ahora y lo que queda en espera. Mantengo como máximo dos o tres proyectos activos; el resto no está abandonado, solo está esperando su turno. Tercero, definir para cada proyecto activo el siguiente paso concreto y pequeño, de los que se pueden terminar en una sola sesión.",
+      "También decidí medirme de otra forma. En lugar de preguntarme cuánto avancé en todo, me pregunto si hoy di un paso en lo que elegí. Una vez por semana reviso la lista: si algo terminó, entra el siguiente; si algo no avanzó, decido con honestidad si sigue activo o pasa a espera. Esa revisión es lo que evita que el desorden vuelva a crecer en silencio.",
+      "No te prometo que esto lo resuelva todo, porque a mí tampoco me lo ha resuelto todo. Hay semanas en que se me desordena el plan y tengo que volver a empezar. Pero recuperar el enfoque no es un momento de claridad total: es una decisión que se repite. Elegir poco, avanzar despacio y terminar lo que empiezo. Así se construye un crecimiento real, el que se sostiene en el tiempo.",
+      "Si hoy solo puedes hacer una cosa, escribe tu lista completa y marca las dos que más te importan. Lo demás, por ahora, puede esperar."
+    ]
+  },
+  {
     titulo: "Perseverar es seguir avanzando, aunque sea despacio",
     categoria: "Perseverancia",
     fecha: "2026-11-15",
