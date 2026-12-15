@@ -4,118 +4,304 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crecimiento Diario | Pequeños pasos, grandes cambios</title>
-  <!-- Icono de la pestaña del navegador -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Artículos de crecimiento personal para construir hábitos, ordenar tu mente y avanzar un poco cada día.">
 
-  <!-- Tipografías: Exo 2 para títulos (similar a tu referencia) y Lora para leer artículos -->
+  <!-- Aplica el tema guardado ANTES de pintar la página (evita el parpadeo) -->
+  <script>
+    (function () {
+      try {
+        var guardado = localStorage.getItem("cd_tema");
+        var oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-tema", guardado || (oscuro ? "oscuro" : "claro"));
+      } catch (e) { document.documentElement.setAttribute("data-tema", "claro"); }
+    })();
+  </script>
+
+  <!-- Tipografías: Sora para títulos, Plus Jakarta Sans para texto y Lora para leer artículos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Franja superior: frase del día (se llena con JavaScript) -->
-  <div class="franja-frase">
-    <p id="fraseDelDia"></p>
-    <button id="botonNuevaFrase" type="button">Otra frase</button>
-  </div>
+  <!-- Barra de progreso de lectura (solo se ve dentro de un artículo) -->
+  <div class="barra-progreso" id="barraProgreso" aria-hidden="true"></div>
 
-  <!-- Cabecera con logo y navegación -->
-  <header class="cabecera">
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera" id="cabecera">
     <a href="#inicio" class="logo" aria-label="Crecimiento Diario, ir al inicio">
-      <!-- Logo CD de la cabecera -->
-      <img src="favicon.svg" alt="Logo de Crecimiento Diario" width="40" height="40">
-      <span>Crecimiento Diario</span>
+      <img src="favicon.svg" alt="" width="38" height="38">
+      <span>Crecimiento <b>Diario</b></span>
     </a>
-    <nav class="navegacion" aria-label="Principal">
-      <a href="#articulos">Artículos</a>
-      <a href="#habitos">Hábitos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
+
+    <nav class="navegacion" id="menuPrincipal" aria-label="Principal">
+      <a href="#inicio" data-seccion="inicio">Inicio</a>
+      <a href="#articulos" data-seccion="articulos">Artículos</a>
+      <a href="#habitos" data-seccion="habitos">Hábitos</a>
+      <a href="#sobre-mi" data-seccion="sobre-mi">Sobre mí</a>
+      <a href="#contacto" data-seccion="contacto">Contacto</a>
     </nav>
+
+    <div class="acciones">
+      <button type="button" class="boton-icono" id="botonTema" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+        <span aria-hidden="true" id="iconoTema">🌙</span>
+      </button>
+
+      <!-- Se muestra si NO hay sesión -->
+      <button type="button" class="boton boton-degradado boton-chico" id="botonAbrirAuth">Iniciar sesión</button>
+
+      <!-- Se muestra si SÍ hay sesión -->
+      <div class="usuario" id="chipUsuario" hidden>
+        <span class="avatar" id="avatarUsuario" aria-hidden="true">A</span>
+        <span class="usuario-nombre" id="nombreUsuario">Usuario</span>
+        <button type="button" class="boton-texto" id="botonSalir">Salir</button>
+      </div>
+
+      <button type="button" class="boton-icono boton-menu" id="botonMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuPrincipal">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <!-- Portada: anillos como un amanecer que se expande -->
-    <section class="heroe" id="inicio">
-      <div class="anillos" aria-hidden="true"></div>
-      <div class="heroe-contenido">
-        <h1>Cada día es una nueva oportunidad para crecer</h1>
-        <p>Ideas simples y prácticas para ordenar tu mente, construir hábitos y avanzar un poco más hoy que ayer.</p>
-        <a class="boton" href="#articulos">Leer los artículos</a>
+  <!-- ===================== VISTA: PÁGINA PRINCIPAL ===================== -->
+  <main id="vistaInicio">
+
+    <!-- ---------- INICIO (pantalla completa) ---------- -->
+    <section class="pantalla heroe" id="inicio" data-seccion-id="inicio">
+      <div class="fondo-heroe" aria-hidden="true">
+        <span class="mancha mancha-1"></span>
+        <span class="mancha mancha-2"></span>
+        <span class="mancha mancha-3"></span>
+        <span class="rejilla"></span>
+      </div>
+
+      <div class="contenedor heroe-contenido">
+        <p class="insignia revelar" id="saludoUsuario">✨ Un pequeño paso hoy, un gran cambio mañana</p>
+        <h1 class="revelar">Cada día es una <span class="texto-degradado">nueva oportunidad</span> para crecer</h1>
+        <p class="heroe-texto revelar">Ideas simples y prácticas para ordenar tu mente, construir hábitos y avanzar un poco más hoy que ayer.</p>
+
+        <div class="heroe-botones revelar">
+          <a class="boton boton-degradado" href="#articulos">Leer los artículos →</a>
+          <button type="button" class="boton boton-vidrio" id="botonHeroeAuth">Crear cuenta gratis</button>
+        </div>
+
+        <!-- Frase del día -->
+        <div class="tarjeta-frase revelar">
+          <p class="frase-etiqueta">Frase del día</p>
+          <p id="fraseDelDia" class="frase-texto"></p>
+          <button type="button" id="botonNuevaFrase" class="boton-texto">Otra frase ↻</button>
+        </div>
+
+        <!-- Cifras que se calculan solas con los artículos -->
+        <ul class="cifras revelar" aria-label="Cifras de la página">
+          <li><strong id="cifraArticulos" data-meta="0">0</strong><span>artículos</span></li>
+          <li><strong id="cifraCategorias" data-meta="0">0</strong><span>categorías</span></li>
+          <li><strong id="cifraMinutos" data-meta="0">0</strong><span>min de lectura</span></li>
+        </ul>
+      </div>
+
+      <a class="indicador-bajar" href="#articulos" aria-label="Bajar a los artículos"><span></span></a>
+    </section>
+
+    <!-- ---------- ARTÍCULOS (pantalla completa) ---------- -->
+    <section class="pantalla seccion-articulos" id="articulos" data-seccion-id="articulos">
+      <div class="contenedor">
+        <header class="encabezado-seccion revelar">
+          <p class="etiqueta">Biblioteca</p>
+          <h2>Artículos para <span class="texto-degradado">crecer</span></h2>
+          <p>Elige uno y léelo completo aquí mismo, sin ventanas emergentes.</p>
+        </header>
+
+        <div class="herramientas revelar">
+          <div class="filtros" id="filtrosCategorias" role="group" aria-label="Filtrar por categoría"></div>
+          <label class="buscador">
+            <span class="solo-lectores">Buscar artículos</span>
+            <input type="search" id="buscadorArticulos" placeholder="Buscar un tema…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="cuadricula" id="listaArticulos"></div>
+        <p class="sin-resultados" id="sinResultados" hidden>No encontramos artículos con ese filtro. Prueba con otra palabra.</p>
       </div>
     </section>
 
-    <!-- Hábitos -->
-    <section class="seccion" id="habitos">
-      <h2>Tres ideas para empezar hoy</h2>
-      <div class="tres-columnas">
-        <article>
-          <h3>Empieza pequeño</h3>
-          <p>Cinco minutos de lectura o diez de ejercicio valen más que una promesa enorme que no cumples.</p>
-        </article>
-        <article>
-          <h3>Sé constante</h3>
-          <p>El cambio real viene de repetir lo simple todos los días, incluso cuando no tienes ganas.</p>
-        </article>
-        <article>
-          <h3>Reflexiona</h3>
-          <p>Al terminar el día, anota qué salió bien y qué ajustarás mañana. Así aprendes de cada jornada.</p>
-        </article>
+    <!-- ---------- HÁBITOS (pantalla completa) ---------- -->
+    <section class="pantalla seccion-habitos" id="habitos" data-seccion-id="habitos">
+      <div class="contenedor">
+        <header class="encabezado-seccion revelar">
+          <p class="etiqueta">Empieza hoy</p>
+          <h2>Tres ideas para <span class="texto-degradado">empezar</span></h2>
+        </header>
+
+        <div class="tres-columnas">
+          <article class="idea revelar">
+            <span class="idea-numero">01</span>
+            <h3>Empieza pequeño</h3>
+            <p>Cinco minutos de lectura o diez de ejercicio valen más que una promesa enorme que no cumples.</p>
+          </article>
+          <article class="idea revelar">
+            <span class="idea-numero">02</span>
+            <h3>Sé constante</h3>
+            <p>El cambio real viene de repetir lo simple todos los días, incluso cuando no tienes ganas.</p>
+          </article>
+          <article class="idea revelar">
+            <span class="idea-numero">03</span>
+            <h3>Reflexiona</h3>
+            <p>Al terminar el día, anota qué salió bien y qué ajustarás mañana. Así aprendes de cada jornada.</p>
+          </article>
+        </div>
+
+        <!-- Reto de 7 días (se guarda en el navegador) -->
+        <div class="reto revelar">
+          <div class="reto-texto">
+            <h3>Tu reto de 7 días</h3>
+            <p>Elige un hábito pequeño y marca cada día que lo cumplas. Tu avance se guarda en este navegador.</p>
+            <p class="reto-estado" id="retoEstado" aria-live="polite"></p>
+          </div>
+          <div class="reto-dias" id="retoDias" role="group" aria-label="Días del reto"></div>
+          <div class="reto-barra" aria-hidden="true"><span id="retoBarra"></span></div>
+          <button type="button" class="boton-texto" id="retoReiniciar">Reiniciar reto</button>
+        </div>
       </div>
     </section>
 
-    <!-- Artículos: se generan desde articulos.js -->
-    <section class="seccion seccion-clara" id="articulos">
-      <h2>Artículos</h2>
-      <div class="filtros" id="filtrosCategorias" role="group" aria-label="Filtrar por categoría"></div>
-      <div class="cuadricula" id="listaArticulos"></div>
+    <!-- ---------- SOBRE MÍ (pantalla completa) ---------- -->
+    <section class="pantalla seccion-sobre" id="sobre-mi" data-seccion-id="sobre-mi">
+      <div class="contenedor sobre-rejilla">
+        <div class="revelar">
+          <p class="etiqueta">Sobre este espacio</p>
+          <h2>Aprender, aplicar y <span class="texto-degradado">repetir</span></h2>
+          <p class="sobre-texto">Crecimiento Diario nace para compartir lo que voy aprendiendo sobre disciplina, mentalidad y bienestar. Publico artículos nuevos cada cierto tiempo, pensados para leerse en pocos minutos y aplicarse el mismo día.</p>
+          <a class="boton boton-degradado" href="#suscribirse">Quiero recibir los nuevos artículos</a>
+        </div>
+        <ul class="valores revelar">
+          <li><span>🎯</span><div><h3>Claro</h3><p>Ideas directas, sin rodeos ni frases vacías.</p></div></li>
+          <li><span>🌱</span><div><h3>Aplicable</h3><p>Cada artículo termina con algo que puedes hacer hoy.</p></div></li>
+          <li><span>⏱️</span><div><h3>Breve</h3><p>Lecturas de pocos minutos, para cualquier momento.</p></div></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Sobre mí -->
-    <section class="seccion" id="sobre-mi">
-      <h2>Sobre este espacio</h2>
-      <p class="texto-centrado">Crecimiento Diario nace para compartir lo que voy aprendiendo sobre disciplina, mentalidad y bienestar. Publico artículos nuevos cada cierto tiempo, pensados para leerse en pocos minutos y aplicarse el mismo día.</p>
+    <!-- ---------- SUSCRIPCIÓN (pantalla completa) ---------- -->
+    <section class="pantalla seccion-suscripcion" id="suscribirse" data-seccion-id="suscribirse">
+      <div class="contenedor">
+        <div class="suscripcion revelar">
+          <p class="etiqueta etiqueta-clara">Comunidad</p>
+          <h2>Únete y recibe cada nuevo artículo</h2>
+          <p>Crea tu cuenta gratis o déjanos solo tu correo. Sin spam: solo ideas para crecer.</p>
+
+          <form class="form-suscripcion" id="formSuscripcion" novalidate>
+            <label class="solo-lectores" for="correoSuscripcion">Tu correo</label>
+            <input type="email" id="correoSuscripcion" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+            <button type="submit" class="boton boton-claro">Suscribirme</button>
+          </form>
+          <p class="mensaje-form" id="mensajeSuscripcion" aria-live="polite"></p>
+
+          <p class="suscripcion-extra">¿Prefieres tener cuenta? <button type="button" class="boton-texto boton-texto-claro" id="botonSuscripcionCuenta">Crear cuenta o iniciar sesión</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACTO (pantalla completa) ---------- -->
+    <section class="pantalla seccion-contacto" id="contacto" data-seccion-id="contacto">
+      <div class="contenedor contacto-rejilla">
+        <div class="revelar">
+          <p class="etiqueta">Hablemos</p>
+          <h2>¿Tienes una idea o una duda? <span class="texto-degradado">Escríbeme</span></h2>
+          <p class="sobre-texto">Cuéntame qué tema te gustaría leer en el próximo artículo.</p>
+          <ul class="contacto-datos">
+            <li>📧 <a href="mailto:angel_rafael_01@hotmail.com">angel_rafael_01@hotmail.com</a></li>
+            <!-- Cambia los # por tus enlaces reales -->
+            <li>▶️ <a href="#">YouTube</a></li>
+            <li>📸 <a href="#">Instagram</a></li>
+            <li>🎵 <a href="#">TikTok</a></li>
+          </ul>
+        </div>
+
+        <!-- Este formulario abre tu programa de correo con el mensaje listo -->
+        <form class="form-contacto revelar" id="formContacto">
+          <label for="contactoNombre">Tu nombre</label>
+          <input type="text" id="contactoNombre" required autocomplete="name">
+          <label for="contactoMensaje">Tu mensaje</label>
+          <textarea id="contactoMensaje" rows="5" required></textarea>
+          <button type="submit" class="boton boton-degradado">Enviar mensaje</button>
+        </form>
+      </div>
     </section>
   </main>
 
-  <!-- Pie de página (inspirado en la referencia) -->
-  <footer class="pie" id="contacto">
-    <div class="pie-columnas">
-      <div>
-        <p class="pie-marca">Crecimiento<br>Diario</p>
+  <!-- ===================== VISTA: ARTÍCULO COMPLETO ===================== -->
+  <main id="vistaArticulo" hidden>
+    <article class="lectura">
+      <a href="#articulos" class="volver">← Volver a los artículos</a>
+
+      <p class="meta" id="lecturaMeta"></p>
+      <h1 id="lecturaTitulo"></h1>
+      <p class="lectura-resumen" id="lecturaResumen"></p>
+
+      <div class="lectura-herramientas">
+        <button type="button" class="boton boton-contorno boton-chico" id="botonCopiar">🔗 Copiar enlace</button>
+        <button type="button" class="boton boton-contorno boton-chico" id="botonLetra" aria-pressed="false">Aa Letra grande</button>
       </div>
-      <div>
-        <h3>Explorar</h3>
-        <a href="#articulos">Artículos</a>
-        <a href="#habitos">Hábitos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <!-- Cambia este correo por el tuyo -->
-        <a href="mailto:angel_rafael_01@hotmail.com">angel_rafael_01@hotmail.com</a>
-      </div>
-      <div>
-        <h3>Redes sociales</h3>
-        <!-- Cambia los # por tus enlaces reales -->
-        <a href="#">YouTube</a>
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-      </div>
-    </div>
-    <p class="pie-derechos">Copyright © <span id="anioActual"></span> Crecimiento Diario</p>
+
+      <div class="cuerpo-articulo" id="lecturaCuerpo"></div>
+
+      <nav class="lectura-nav" id="lecturaNav" aria-label="Artículo anterior y siguiente"></nav>
+
+      <section class="relacionados" id="lecturaRelacionados" hidden>
+        <h2>Más sobre este tema</h2>
+        <div class="cuadricula" id="listaRelacionados"></div>
+      </section>
+    </article>
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie">
+    <p>Copyright © <span id="anioActual"></span> Crecimiento Diario · Hecho con ♥ por Angel Caldas</p>
   </footer>
 
-  <!-- Ventana para leer un artículo completo -->
-  <dialog id="ventanaArticulo" aria-labelledby="tituloVentana">
-    <button type="button" class="cerrar" id="botonCerrar" aria-label="Cerrar artículo">×</button>
-    <p class="meta" id="metaVentana"></p>
-    <h2 id="tituloVentana"></h2>
-    <div class="cuerpo-articulo" id="cuerpoVentana"></div>
+  <!-- ===================== VENTANA: INICIO DE SESIÓN / REGISTRO ===================== -->
+  <dialog id="ventanaAuth" aria-labelledby="tituloAuth">
+    <button type="button" class="cerrar" id="botonCerrarAuth" aria-label="Cerrar">×</button>
+
+    <div class="auth-pestanas" role="tablist">
+      <button type="button" role="tab" id="pestanaIngresar" aria-selected="true" aria-controls="panelIngresar">Iniciar sesión</button>
+      <button type="button" role="tab" id="pestanaRegistro" aria-selected="false" aria-controls="panelRegistro">Crear cuenta</button>
+    </div>
+
+    <h2 id="tituloAuth">Bienvenido de nuevo</h2>
+
+    <!-- Iniciar sesión -->
+    <form id="formIngresar" class="form-auth" role="tabpanel" aria-labelledby="pestanaIngresar" novalidate>
+      <label for="ingresarCorreo">Correo</label>
+      <input type="email" id="ingresarCorreo" autocomplete="email" required>
+      <label for="ingresarClave">Contraseña</label>
+      <input type="password" id="ingresarClave" autocomplete="current-password" required>
+      <p class="mensaje-form" id="mensajeIngresar" aria-live="polite"></p>
+      <button type="submit" class="boton boton-degradado boton-ancho">Entrar</button>
+    </form>
+
+    <!-- Crear cuenta -->
+    <form id="formRegistro" class="form-auth" role="tabpanel" aria-labelledby="pestanaRegistro" hidden novalidate>
+      <label for="registroNombre">Nombre</label>
+      <input type="text" id="registroNombre" autocomplete="name" required>
+      <label for="registroCorreo">Correo</label>
+      <input type="email" id="registroCorreo" autocomplete="email" required>
+      <label for="registroClave">Contraseña (mínimo 6 caracteres)</label>
+      <input type="password" id="registroClave" autocomplete="new-password" minlength="6" required>
+      <label class="casilla">
+        <input type="checkbox" id="registroSuscribir" checked>
+        <span>Quiero recibir los nuevos artículos por correo</span>
+      </label>
+      <p class="mensaje-form" id="mensajeRegistro" aria-live="polite"></p>
+      <button type="submit" class="boton boton-degradado boton-ancho">Crear mi cuenta</button>
+    </form>
   </dialog>
+
+  <!-- Aviso breve -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <script src="articulos.js"></script>
   <script src="funciones.js"></script>
