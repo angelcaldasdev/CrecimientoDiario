@@ -17,7 +17,8 @@
    ========================================================== */
 
 // ---------- 1. Utilidades generales ----------
-const colores = ["#6D4AFF", "#FF4D8D", "#FF9F43", "#22D3B7", "#3B82F6", "#A855F7", "#EF4444"];
+// Tonos de azul para diferenciar categorías (acorde a la paleta negro, azul y blanco)
+const colores = ["#2F6BFF", "#4F86FF", "#2563EB", "#3B82F6", "#1D4ED8", "#5E8BFF", "#0EA5E9"];
 
 // Convierte un título en un texto para la URL: "Por qué empezar" -> "por-que-empezar"
 function crearSlug(texto) {
@@ -81,7 +82,7 @@ const iconoTema = document.getElementById("iconoTema");
 
 function aplicarTema(tema) {
   document.documentElement.setAttribute("data-tema", tema);
-  iconoTema.textContent = tema === "oscuro" ? "☀️" : "🌙";
+  iconoTema.textContent = tema === "oscuro" ? "☼" : "☾"; // muestra el tema al que se cambiará
   try { localStorage.setItem("cd_tema", tema); } catch (error) { /* sin guardado */ }
 }
 
@@ -314,7 +315,7 @@ botonLetra.addEventListener("click", () => {
 botonCopiar.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
-    mostrarAviso("Enlace copiado ✅");
+    mostrarAviso("Enlace copiado");
   } catch (error) {
     mostrarAviso("No se pudo copiar. Copia la dirección desde el navegador.");
   }
@@ -412,7 +413,7 @@ function dibujarReto() {
         : [...diasCumplidos, dia];
       guardar("cd_reto", diasCumplidos);
       dibujarReto();
-      if (diasCumplidos.length === 7) mostrarAviso("🎉 ¡Completaste tu reto de 7 días!");
+      if (diasCumplidos.length === 7) mostrarAviso("¡Completaste tu reto de 7 días!");
     });
     contenedorDias.appendChild(boton);
   }
@@ -422,7 +423,7 @@ function dibujarReto() {
   textoEstadoReto.textContent = cantidad === 0
     ? "Aún no marcas ningún día. ¡Empieza hoy!"
     : cantidad === 7
-      ? "¡Reto completado! Eres constante 💪"
+      ? "¡Reto completado! Eso es constancia."
       : `Llevas ${cantidad} de 7 días. ¡Sigue así!`;
 }
 
@@ -494,10 +495,10 @@ function actualizarInterfazSesion() {
   if (usuario) {
     nombreUsuario.textContent = usuario.nombre.split(" ")[0];
     avatarUsuario.textContent = usuario.nombre.charAt(0).toUpperCase();
-    saludoUsuario.textContent = `👋 ¡Hola, ${usuario.nombre.split(" ")[0]}! Qué bueno verte de nuevo`;
+    saludoUsuario.textContent = `Hola, ${usuario.nombre.split(" ")[0]}. Qué bueno verte de nuevo`;
     document.getElementById("correoSuscripcion").value = usuario.correo;
   } else {
-    saludoUsuario.textContent = "✨ Un pequeño paso hoy, un gran cambio mañana";
+    saludoUsuario.textContent = "Crecimiento real, sin atajos";
   }
 }
 
@@ -552,7 +553,7 @@ formRegistro.addEventListener("submit", async (evento) => {
   formRegistro.reset();
   ventanaAuth.close();
   actualizarInterfazSesion();
-  mostrarAviso(`¡Bienvenido, ${nombre.split(" ")[0]}! Tu cuenta está lista 🎉`);
+  mostrarAviso(`Bienvenido, ${nombre.split(" ")[0]}. Tu cuenta está lista.`);
 });
 
 // Iniciar sesión
@@ -572,7 +573,7 @@ formIngresar.addEventListener("submit", async (evento) => {
   formIngresar.reset();
   ventanaAuth.close();
   actualizarInterfazSesion();
-  mostrarAviso(`¡Hola de nuevo, ${usuario.nombre.split(" ")[0]}! 👋`);
+  mostrarAviso(`Hola de nuevo, ${usuario.nombre.split(" ")[0]}.`);
 });
 
 // Cerrar sesión
@@ -596,9 +597,9 @@ formSuscripcion.addEventListener("submit", (evento) => {
   }
   const esNuevo = agregarSuscriptor(correo);
   mensajeSuscripcion.textContent = esNuevo
-    ? "¡Listo! Te suscribiste correctamente 🎉"
+    ? "Listo, te suscribiste correctamente."
     : "Ese correo ya estaba suscrito. ¡Gracias!";
-  if (esNuevo) mostrarAviso("¡Gracias por suscribirte! 💌");
+  if (esNuevo) mostrarAviso("Gracias por suscribirte.");
 });
 
 // ---------- 10. Formulario de contacto ----------

@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crecimiento Diario | Pequeños pasos, grandes cambios</title>
+  <title>Crecimiento Diario | Superación real, un paso a la vez</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Artículos de crecimiento personal para construir hábitos, ordenar tu mente y avanzar un poco cada día.">
+  <meta name="description" content="Crecimiento personal y profesional sin atajos: enfoque, hábitos y estabilidad, construidos día a día.">
 
-  <!-- Aplica el tema guardado ANTES de pintar la página (evita el parpadeo) -->
+  <!-- Aplica el tema guardado ANTES de pintar la página (evita el parpadeo). Por defecto: oscuro -->
   <script>
     (function () {
       try {
-        var guardado = localStorage.getItem("cd_tema");
-        var oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.setAttribute("data-tema", guardado || (oscuro ? "oscuro" : "claro"));
-      } catch (e) { document.documentElement.setAttribute("data-tema", "claro"); }
+        document.documentElement.setAttribute("data-tema", localStorage.getItem("cd_tema") || "oscuro");
+      } catch (e) { document.documentElement.setAttribute("data-tema", "oscuro"); }
     })();
   </script>
 
-  <!-- Tipografías: Sora para títulos, Plus Jakarta Sans para texto y Lora para leer artículos -->
+  <!-- Tipografías: Instrument Serif (títulos), Inter (texto), JetBrains Mono (detalles) y Lora (lectura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,7 +30,7 @@
   <!-- ===================== CABECERA ===================== -->
   <header class="cabecera" id="cabecera">
     <a href="#inicio" class="logo" aria-label="Crecimiento Diario, ir al inicio">
-      <img src="favicon.svg" alt="" width="38" height="38">
+      <img src="favicon.svg" alt="" width="36" height="36">
       <span>Crecimiento <b>Diario</b></span>
     </a>
 
@@ -46,11 +44,11 @@
 
     <div class="acciones">
       <button type="button" class="boton-icono" id="botonTema" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
-        <span aria-hidden="true" id="iconoTema">🌙</span>
+        <span aria-hidden="true" id="iconoTema">☼</span>
       </button>
 
       <!-- Se muestra si NO hay sesión -->
-      <button type="button" class="boton boton-degradado boton-chico" id="botonAbrirAuth">Iniciar sesión</button>
+      <button type="button" class="boton boton-primario boton-chico" id="botonAbrirAuth">Iniciar sesión</button>
 
       <!-- Se muestra si SÍ hay sesión -->
       <div class="usuario" id="chipUsuario" hidden>
@@ -71,47 +69,89 @@
     <!-- ---------- INICIO (pantalla completa) ---------- -->
     <section class="pantalla heroe" id="inicio" data-seccion-id="inicio">
       <div class="fondo-heroe" aria-hidden="true">
-        <span class="mancha mancha-1"></span>
-        <span class="mancha mancha-2"></span>
-        <span class="mancha mancha-3"></span>
         <span class="rejilla"></span>
       </div>
 
       <div class="contenedor heroe-contenido">
-        <p class="insignia revelar" id="saludoUsuario">✨ Un pequeño paso hoy, un gran cambio mañana</p>
-        <h1 class="revelar">Cada día es una <span class="texto-degradado">nueva oportunidad</span> para crecer</h1>
-        <p class="heroe-texto revelar">Ideas simples y prácticas para ordenar tu mente, construir hábitos y avanzar un poco más hoy que ayer.</p>
 
-        <div class="heroe-botones revelar">
-          <a class="boton boton-degradado" href="#articulos">Leer los artículos →</a>
-          <button type="button" class="boton boton-vidrio" id="botonHeroeAuth">Crear cuenta gratis</button>
+        <!-- Columna izquierda: mensaje principal -->
+        <div class="heroe-texto-col">
+          <p class="insignia revelar" id="saludoUsuario">Crecimiento real, sin atajos</p>
+          <h1 class="revelar">Superación real, <em>un paso a la vez</em></h1>
+          <p class="heroe-texto revelar">Crecimiento personal y profesional sin promesas vacías: enfoque, hábitos y estabilidad, construidos día a día y contados con honestidad.</p>
+
+          <div class="heroe-botones revelar">
+            <a class="boton boton-claro" href="#articulos">Leer los artículos</a>
+            <button type="button" class="boton boton-vidrio" id="botonHeroeAuth">Crear cuenta gratis</button>
+          </div>
+
+          <!-- Cifras que se calculan solas con los artículos -->
+          <ul class="cifras revelar" aria-label="Cifras de la página">
+            <li><strong id="cifraArticulos">0</strong><span>artículos</span></li>
+            <li><strong id="cifraCategorias">0</strong><span>categorías</span></li>
+            <li><strong id="cifraMinutos">0</strong><span>min de lectura</span></li>
+          </ul>
         </div>
 
-        <!-- Frase del día -->
-        <div class="tarjeta-frase revelar">
-          <p class="frase-etiqueta">Frase del día</p>
-          <p id="fraseDelDia" class="frase-texto"></p>
-          <button type="button" id="botonNuevaFrase" class="boton-texto">Otra frase ↻</button>
-        </div>
+        <!-- Columna derecha: gráfica de progreso + frase del día -->
+        <div class="heroe-lateral revelar">
+          <div class="panel-progreso" role="img" aria-label="Gráfica ilustrativa: el progreso real sube con tropiezos, pero sube">
+            <div class="panel-cabecera">
+              <span>PROGRESO</span>
+              <span>NO ES UNA LÍNEA RECTA</span>
+            </div>
+            <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="degradadoArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2F6BFF" stop-opacity=".38"/>
+                  <stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Líneas guía -->
+              <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+                <line x1="20" y1="60" x2="500" y2="60"/><line x1="20" y1="120" x2="500" y2="120"/>
+                <line x1="20" y1="180" x2="500" y2="180"/><line x1="20" y1="240" x2="500" y2="240"/>
+                <line x1="20" y1="300" x2="500" y2="300" stroke="rgba(255,255,255,.18)"/>
+              </g>
+              <!-- Área y línea de progreso (con tropiezos) -->
+              <path class="area-progreso" d="M20 285 L80 250 L130 262 L190 205 L245 218 L300 160 L355 172 L410 105 L460 118 L500 45 L500 300 L20 300 Z"/>
+              <path class="linea-progreso" pathLength="1" d="M20 285 L80 250 L130 262 L190 205 L245 218 L300 160 L355 172 L410 105 L460 118 L500 45"/>
+              <!-- Puntos -->
+              <circle class="punto" style="animation-delay:.9s"  cx="80"  cy="250" r="5"/>
+              <circle class="punto" style="animation-delay:1.2s" cx="130" cy="262" r="5"/>
+              <circle class="punto" style="animation-delay:1.5s" cx="190" cy="205" r="5"/>
+              <circle class="punto" style="animation-delay:1.8s" cx="245" cy="218" r="5"/>
+              <circle class="punto" style="animation-delay:2.1s" cx="300" cy="160" r="5"/>
+              <circle class="punto" style="animation-delay:2.4s" cx="355" cy="172" r="5"/>
+              <circle class="punto" style="animation-delay:2.7s" cx="410" cy="105" r="5"/>
+              <circle class="punto" style="animation-delay:3s"   cx="460" cy="118" r="5"/>
+              <circle class="pulso" cx="500" cy="45" r="7"/>
+              <circle class="punto-final" cx="500" cy="45" r="7"/>
+              <!-- Etiquetas -->
+              <text class="texto-svg" x="112" y="288">tropiezo</text>
+              <text class="texto-svg" x="490" y="28" text-anchor="end">avance real</text>
+              <text class="texto-svg" x="20" y="316">día 01</text>
+              <text class="texto-svg" x="500" y="316" text-anchor="end">día 365</text>
+            </svg>
+          </div>
 
-        <!-- Cifras que se calculan solas con los artículos -->
-        <ul class="cifras revelar" aria-label="Cifras de la página">
-          <li><strong id="cifraArticulos" data-meta="0">0</strong><span>artículos</span></li>
-          <li><strong id="cifraCategorias" data-meta="0">0</strong><span>categorías</span></li>
-          <li><strong id="cifraMinutos" data-meta="0">0</strong><span>min de lectura</span></li>
-        </ul>
+          <!-- Frase del día -->
+          <div class="tarjeta-frase">
+            <p class="frase-etiqueta">FRASE DEL DÍA</p>
+            <p id="fraseDelDia" class="frase-texto"></p>
+            <button type="button" id="botonNuevaFrase" class="boton-texto">Otra frase ↻</button>
+          </div>
+        </div>
       </div>
-
-      <a class="indicador-bajar" href="#articulos" aria-label="Bajar a los artículos"><span></span></a>
     </section>
 
     <!-- ---------- ARTÍCULOS (pantalla completa) ---------- -->
     <section class="pantalla seccion-articulos" id="articulos" data-seccion-id="articulos">
       <div class="contenedor">
         <header class="encabezado-seccion revelar">
-          <p class="etiqueta">Biblioteca</p>
-          <h2>Artículos para <span class="texto-degradado">crecer</span></h2>
-          <p>Elige uno y léelo completo aquí mismo, sin ventanas emergentes.</p>
+          <p class="etiqueta">01 / Biblioteca</p>
+          <h2>Artículos para <em>avanzar</em></h2>
+          <p>Ideas aplicables, escritas desde la práctica. Elige una y léela completa aquí mismo.</p>
         </header>
 
         <div class="herramientas revelar">
@@ -131,8 +171,8 @@
     <section class="pantalla seccion-habitos" id="habitos" data-seccion-id="habitos">
       <div class="contenedor">
         <header class="encabezado-seccion revelar">
-          <p class="etiqueta">Empieza hoy</p>
-          <h2>Tres ideas para <span class="texto-degradado">empezar</span></h2>
+          <p class="etiqueta">02 / Método</p>
+          <h2>Tres ideas para <em>empezar</em></h2>
         </header>
 
         <div class="tres-columnas">
@@ -171,15 +211,26 @@
     <section class="pantalla seccion-sobre" id="sobre-mi" data-seccion-id="sobre-mi">
       <div class="contenedor sobre-rejilla">
         <div class="revelar">
-          <p class="etiqueta">Sobre este espacio</p>
-          <h2>Aprender, aplicar y <span class="texto-degradado">repetir</span></h2>
-          <p class="sobre-texto">Crecimiento Diario nace para compartir lo que voy aprendiendo sobre disciplina, mentalidad y bienestar. Publico artículos nuevos cada cierto tiempo, pensados para leerse en pocos minutos y aplicarse el mismo día.</p>
-          <a class="boton boton-degradado" href="#suscribirse">Quiero recibir los nuevos artículos</a>
+          <p class="etiqueta">03 / Sobre este espacio</p>
+          <h2>Crecer de verdad es <em>un proceso</em>, no un eslogan</h2>
+          <p class="sobre-texto">Soy Angel Caldas. Estoy construyendo mi carrera como desarrollador full stack, cuidando mi salud y ordenando mi vida paso a paso. Crecimiento Diario es el registro honesto de ese camino: lo que funciona, lo que no y lo que voy aprendiendo.</p>
+          <p class="sobre-texto">Con el tiempo, este espacio crecerá con videos, cursos y libros. Sin promesas milagrosas: solo método, constancia y resultados que se puedan verificar.</p>
+          <a class="boton boton-primario" href="#suscribirse">Quiero seguir el proceso</a>
         </div>
-        <ul class="valores revelar">
-          <li><span>🎯</span><div><h3>Claro</h3><p>Ideas directas, sin rodeos ni frases vacías.</p></div></li>
-          <li><span>🌱</span><div><h3>Aplicable</h3><p>Cada artículo termina con algo que puedes hacer hoy.</p></div></li>
-          <li><span>⏱️</span><div><h3>Breve</h3><p>Lecturas de pocos minutos, para cualquier momento.</p></div></li>
+
+        <ul class="pilares revelar">
+          <li>
+            <span class="pilar-numero">01</span>
+            <div><h3>Crecimiento profesional</h3><p>Aprender y construir cada día, un proyecto a la vez.</p></div>
+          </li>
+          <li>
+            <span class="pilar-numero">02</span>
+            <div><h3>Salud</h3><p>Recuperar una base física fuerte y sana, con constancia.</p></div>
+          </li>
+          <li>
+            <span class="pilar-numero">03</span>
+            <div><h3>Estabilidad</h3><p>Ordenar rutinas y prioridades para que el progreso se sostenga.</p></div>
+          </li>
         </ul>
       </div>
     </section>
@@ -188,9 +239,9 @@
     <section class="pantalla seccion-suscripcion" id="suscribirse" data-seccion-id="suscribirse">
       <div class="contenedor">
         <div class="suscripcion revelar">
-          <p class="etiqueta etiqueta-clara">Comunidad</p>
-          <h2>Únete y recibe cada nuevo artículo</h2>
-          <p>Crea tu cuenta gratis o déjanos solo tu correo. Sin spam: solo ideas para crecer.</p>
+          <p class="etiqueta etiqueta-clara">04 / Comunidad</p>
+          <h2>Sigue el proceso <em>desde adentro</em></h2>
+          <p>Crea tu cuenta gratis o deja solo tu correo. Te avisaremos de cada nuevo artículo. Sin spam.</p>
 
           <form class="form-suscripcion" id="formSuscripcion" novalidate>
             <label class="solo-lectores" for="correoSuscripcion">Tu correo</label>
@@ -208,15 +259,15 @@
     <section class="pantalla seccion-contacto" id="contacto" data-seccion-id="contacto">
       <div class="contenedor contacto-rejilla">
         <div class="revelar">
-          <p class="etiqueta">Hablemos</p>
-          <h2>¿Tienes una idea o una duda? <span class="texto-degradado">Escríbeme</span></h2>
+          <p class="etiqueta">05 / Contacto</p>
+          <h2>¿Tienes una idea o una duda? <em>Escríbeme</em></h2>
           <p class="sobre-texto">Cuéntame qué tema te gustaría leer en el próximo artículo.</p>
           <ul class="contacto-datos">
-            <li>📧 <a href="mailto:angel_rafael_01@hotmail.com">angel_rafael_01@hotmail.com</a></li>
+            <li><span>Correo</span><a href="mailto:angel_rafael_01@hotmail.com">angel_rafael_01@hotmail.com</a></li>
             <!-- Cambia los # por tus enlaces reales -->
-            <li>▶️ <a href="#">YouTube</a></li>
-            <li>📸 <a href="#">Instagram</a></li>
-            <li>🎵 <a href="#">TikTok</a></li>
+            <li><span>YouTube</span><a href="#">Canal de Crecimiento Diario</a></li>
+            <li><span>Instagram</span><a href="#">Perfil</a></li>
+            <li><span>TikTok</span><a href="#">Perfil</a></li>
           </ul>
         </div>
 
@@ -226,7 +277,7 @@
           <input type="text" id="contactoNombre" required autocomplete="name">
           <label for="contactoMensaje">Tu mensaje</label>
           <textarea id="contactoMensaje" rows="5" required></textarea>
-          <button type="submit" class="boton boton-degradado">Enviar mensaje</button>
+          <button type="submit" class="boton boton-primario">Enviar mensaje</button>
         </form>
       </div>
     </section>
@@ -242,7 +293,7 @@
       <p class="lectura-resumen" id="lecturaResumen"></p>
 
       <div class="lectura-herramientas">
-        <button type="button" class="boton boton-contorno boton-chico" id="botonCopiar">🔗 Copiar enlace</button>
+        <button type="button" class="boton boton-contorno boton-chico" id="botonCopiar">Copiar enlace</button>
         <button type="button" class="boton boton-contorno boton-chico" id="botonLetra" aria-pressed="false">Aa Letra grande</button>
       </div>
 
@@ -251,7 +302,7 @@
       <nav class="lectura-nav" id="lecturaNav" aria-label="Artículo anterior y siguiente"></nav>
 
       <section class="relacionados" id="lecturaRelacionados" hidden>
-        <h2>Más sobre este tema</h2>
+        <h2>Más para <em>seguir leyendo</em></h2>
         <div class="cuadricula" id="listaRelacionados"></div>
       </section>
     </article>
@@ -259,7 +310,10 @@
 
   <!-- ===================== PIE ===================== -->
   <footer class="pie">
-    <p>Copyright © <span id="anioActual"></span> Crecimiento Diario · Hecho con ♥ por Angel Caldas</p>
+    <div class="pie-contenido">
+      <p>© <span id="anioActual"></span> Crecimiento Diario. Todos los derechos reservados.</p>
+      <p>Hecho por <strong>ArcoDev</strong></p>
+    </div>
   </footer>
 
   <!-- ===================== VENTANA: INICIO DE SESIÓN / REGISTRO ===================== -->
@@ -267,8 +321,8 @@
     <button type="button" class="cerrar" id="botonCerrarAuth" aria-label="Cerrar">×</button>
 
     <div class="auth-pestanas" role="tablist">
-      <button type="button" role="tab" id="pestanaIngresar" aria-selected="true" aria-controls="panelIngresar">Iniciar sesión</button>
-      <button type="button" role="tab" id="pestanaRegistro" aria-selected="false" aria-controls="panelRegistro">Crear cuenta</button>
+      <button type="button" role="tab" id="pestanaIngresar" aria-selected="true" aria-controls="formIngresar">Iniciar sesión</button>
+      <button type="button" role="tab" id="pestanaRegistro" aria-selected="false" aria-controls="formRegistro">Crear cuenta</button>
     </div>
 
     <h2 id="tituloAuth">Bienvenido de nuevo</h2>
@@ -280,7 +334,7 @@
       <label for="ingresarClave">Contraseña</label>
       <input type="password" id="ingresarClave" autocomplete="current-password" required>
       <p class="mensaje-form" id="mensajeIngresar" aria-live="polite"></p>
-      <button type="submit" class="boton boton-degradado boton-ancho">Entrar</button>
+      <button type="submit" class="boton boton-primario boton-ancho">Entrar</button>
     </form>
 
     <!-- Crear cuenta -->
@@ -296,7 +350,7 @@
         <span>Quiero recibir los nuevos artículos por correo</span>
       </label>
       <p class="mensaje-form" id="mensajeRegistro" aria-live="polite"></p>
-      <button type="submit" class="boton boton-degradado boton-ancho">Crear mi cuenta</button>
+      <button type="submit" class="boton boton-primario boton-ancho">Crear mi cuenta</button>
     </form>
   </dialog>
 
